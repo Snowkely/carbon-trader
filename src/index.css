@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Crimson Pro", serif;
+  --font-sans: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-board-bg: #2d3e50;
+  --color-felt: #354a5f;
+  --color-paper: #f4ecd8;
+  --color-wood: #5d4037;
+  --color-ink: #2c2c2c;
+  
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-board: inset 0 0 100px rgba(0,0,0,0.5);
+}
+
+@layer base {
+  body {
+    @apply bg-[#1a1a1a] text-ink font-sans antialiased overflow-hidden h-screen;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%),
+      url('https://picsum.photos/seed/wood-desk/1920/1080?blur=2');
+    background-size: cover;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .table-container {
+    perspective: 2000px;
+    @apply w-full h-screen flex flex-col items-center p-0 overflow-hidden bg-[#0a0706];
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%),
+      url('https://www.transparenttextures.com/patterns/black-wood.png');
+  }
+
+  .game-table {
+    @apply w-full max-w-[95vw] bg-[#0c1626] rounded-t-[100px] border-t-[16px] border-x-[16px] border-amber-950 relative shadow-[0_60px_120px_-20px_rgba(0,0,0,1)] flex-1;
+    transform: rotateX(10deg);
+    transform-origin: bottom;
+    background-image: 
+      radial-gradient(circle at 50% 40%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.5) 100%),
+      url("https://www.transparenttextures.com/patterns/felt.png");
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .board-felt {
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.4) 100%),
+      url("https://www.transparenttextures.com/patterns/felt.png");
+  }
+
+  .deck-area {
+    @apply absolute bottom-24 right-24 w-32 h-44 rounded-xl border-4 border-black/20 bg-emerald-900/40 flex items-center justify-center text-white/20 select-none;
+  }
+
+  .deck-stack {
+    @apply relative w-28 h-40 bg-amber-700 rounded-lg shadow-[0_1px_0_#451a03,0_2px_0_#451a03,0_3px_0_#451a03,0_4px_0_#451a03,0_5px_0_#451a03] border-2 border-amber-900/50 flex items-center justify-center overflow-hidden;
+  }
+
+  .card-in-hand {
+    @apply w-44 h-60 bg-paper rounded-xl shadow-[0_10px_25px_rgba(0,0,0,0.5)] p-4 border border-slate-200 cursor-pointer relative origin-bottom pointer-events-auto;
+    font-family: var(--font-serif);
+  }
+
+  .card-played {
+    @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-96 z-10;
+  }
+
+  .game-card {
+    @apply bg-paper rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] p-4 px-6 border-b-8 border-r-8 border-black/10 transition-all hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.6)] flex flex-col overflow-hidden;
+    font-family: var(--font-serif);
+    cursor: grab;
+    width: 100%;
+    max-height: 100%;
+  }
+  
+  .game-card > div:nth-of-type(2) {
+    @apply overflow-y-auto pr-4 flex-1;
+    /* Removed max-height to allow flex-1 to fill the card height */
+  }
+  
+  .game-card:active {
+    cursor: grabbing;
+    @apply scale-95 translate-y-1;
+  }
+
+  .wood-panel {
+    @apply bg-[#5d4037] text-white rounded-2xl p-6 shadow-2xl border-x-4 border-y-2 border-[#3e2723] relative;
+    background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+  }
+
+  .hud-panel {
+    @apply fixed top-0 left-0 w-full z-50 p-4 pointer-events-none;
+  }
+
+  .hud-panel > * {
+    @apply pointer-events-auto;
+  }
+
+  .token {
+    @apply w-14 h-14 rounded-full border-[6px] border-white shadow-[0_10px_20px_rgba(0,0,0,0.5)] flex items-center justify-center font-black text-sm text-white uppercase tracking-tighter;
+    background-image: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4) 0%, transparent 60%);
+  }
+}
+
+/* Texture overlays */
+.texture-paper {
+  background-image: url("https://www.transparenttextures.com/patterns/paper.png");
+}
+
+.texture-wood {
+  background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+}
+
+.game-btn {
+  @apply font-black uppercase tracking-widest text-xs px-6 py-3 rounded-xl transition-all duration-200 active:translate-y-1 shadow-[0_4px_0_rgba(0,0,0,0.3)];
+}
+
+.instruction-text {
+  @apply text-slate-800 font-serif leading-relaxed text-lg;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.1);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.2);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb,
+[class*="bg-slate-900"] .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes ping-slow {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+

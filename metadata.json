@@ -1,0 +1,8 @@
+{
+  "name": "Carbon Trader: The Net-Zero Race",
+  "description": "A multiplayer carbon-market and net-zero transition board game where players act as Manufacturer, Bank, Energy Company, ESG Fund, Government, and NGO/Media. Players negotiate carbon allowances, green finance, policies, ESG ratings, and greenwashing investigations across annual rounds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
