@@ -16,9 +16,23 @@
   --shadow-board: inset 0 0 100px rgba(0,0,0,0.5);
 }
 
+html, body, #root {
+  min-height: 100%;
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  html, body, #root {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
 @layer base {
   body {
-    @apply bg-[#1a1a1a] text-ink font-sans antialiased overflow-hidden h-screen;
+    @apply bg-[#1a1a1a] text-ink font-sans antialiased;
     background-image: 
       radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%),
       url('https://picsum.photos/seed/wood-desk/1920/1080?blur=2');
@@ -30,23 +44,31 @@
 @layer components {
   .table-container {
     perspective: 2000px;
-    @apply w-full h-screen flex flex-col items-center p-0 overflow-hidden bg-[#0a0706];
+    @apply w-full min-h-[100dvh] lg:h-screen flex flex-col items-center p-0 overflow-y-auto lg:overflow-hidden bg-[#0a0706];
     background-image: 
       radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%),
       url('https://www.transparenttextures.com/patterns/black-wood.png');
   }
 
   .game-table {
-    @apply w-full max-w-[95vw] bg-[#0c1626] rounded-t-[100px] border-t-[16px] border-x-[16px] border-amber-950 relative shadow-[0_60px_120px_-20px_rgba(0,0,0,1)] flex-1;
-    transform: rotateX(10deg);
-    transform-origin: bottom;
+    @apply w-full max-w-[95vw] bg-[#0c1626] rounded-t-[40px] lg:rounded-t-[100px] border-t-[8px] lg:border-t-[16px] border-x-[8px] lg:border-x-[16px] border-amber-950 relative shadow-[0_60px_120px_-20px_rgba(0,0,0,1)] flex-1;
+    transform: none;
     background-image: 
       radial-gradient(circle at 50% 40%, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.5) 100%),
       url("https://www.transparenttextures.com/patterns/felt.png");
-    margin-top: 2rem;
+    margin-top: 1rem;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-y: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .game-table {
+      transform: rotateX(10deg);
+      transform-origin: bottom;
+      margin-top: 2rem;
+      overflow: hidden;
+    }
   }
 
   .board-felt {

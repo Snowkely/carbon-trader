@@ -664,20 +664,20 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#110b09] flex flex-col overflow-hidden" id="carbon-trader-app">
+    <div className="min-h-screen bg-[#110b09] flex flex-col overflow-x-hidden overflow-y-auto lg:overflow-hidden" id="carbon-trader-app">
       {/* 1. Header HUD */}
       <CarbonHUD gameState={gameState} onReset={() => setGameState(null)} />
 
       {/* 2. Main Board tabletop */}
       <div className="flex-1 table-container flex flex-col justify-start relative px-4 pb-4">
         {/* The felt surface table with shadow */}
-        <div className="game-table flex flex-col lg:flex-row-reverse p-6 gap-6 relative" id="tabletop-board">
+        <div className="game-table flex flex-col-reverse lg:flex-row-reverse p-4 lg:p-6 gap-6 relative" id="tabletop-board">
           
           {/* Inner velvet texture style overlay */}
           <div className="absolute inset-0 board-felt pointer-events-none -z-10" />
 
           {/* Right Column: Stakeholder Rail Seating */}
-          <div className="w-full lg:w-72 shrink-0 flex flex-col justify-start gap-4 z-10 overflow-y-auto max-h-[85vh] pr-1 custom-scrollbar">
+          <div className="w-full lg:w-72 shrink-0 flex flex-col justify-start gap-4 z-10 overflow-y-auto lg:max-h-[85vh] pr-1 custom-scrollbar">
             <CarbonStakeholderRail
               gameState={gameState}
               activeTargetId={abilityTarget}
@@ -686,7 +686,7 @@ export default function App() {
           </div>
 
           {/* Left/Center Area: Main Board - Single dynamic content block according to stage */}
-          <div className="flex-1 flex flex-col justify-start gap-6 z-10 overflow-y-auto max-h-[85vh] pr-1 custom-scrollbar">
+          <div className="flex-1 flex flex-col justify-start gap-6 z-10 overflow-y-auto lg:max-h-[85vh] pr-1 custom-scrollbar">
             {renderActivePhaseContent()}
           </div>
 

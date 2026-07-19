@@ -297,12 +297,12 @@ export default function CarbonAnnualReport({
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center z-50 p-4 select-none">
+    <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center z-50 p-2 md:p-4 overflow-y-auto select-none">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", duration: 0.5 }}
-        className="w-full max-w-4xl bg-[#111827] border-[8px] border-amber-900/60 rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col h-[85vh]"
+        className="w-full max-w-4xl bg-[#111827] border-4 md:border-[8px] border-amber-900/60 rounded-2xl md:rounded-3xl shadow-[0_30px_60px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col h-[92dvh] md:h-[85vh]"
         id="annual-report-board"
       >
         {/* Ledger header */}

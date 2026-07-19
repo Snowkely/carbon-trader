@@ -132,7 +132,7 @@ export default function CarbonPhaseModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 30 }}
           transition={{ type: "spring", duration: 0.5 }}
-          className="w-full max-w-xl bg-[#111827] border-[6px] border-amber-600/40 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-hidden relative select-none"
+          className="w-full max-w-xl bg-[#111827] border-4 md:border-[6px] border-amber-600/40 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.8)] overflow-y-auto max-h-[92dvh] custom-scrollbar relative select-none"
           id={`phase-modal-${phase}`}
         >
           {/* Top brass border layout */}
