@@ -38,7 +38,7 @@ export default function CarbonStartScreen({
 
   return (
     <div 
-      className="min-h-screen w-full flex items-center justify-center p-4 overflow-y-auto custom-scrollbar" 
+      className="min-h-[100dvh] w-full flex flex-col items-center justify-start py-4 px-3 sm:px-4 md:py-8 md:px-6 overflow-y-auto custom-scrollbar" 
       style={{
         backgroundColor: '#2b170f',
         backgroundImage: `
@@ -55,23 +55,23 @@ export default function CarbonStartScreen({
         initial={{ opacity: 0, scale: 0.95, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 80, damping: 15 }}
-        className="w-full max-w-4xl bg-[#090f1d] border-2 border-amber-500/30 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative my-4"
+        className="w-full max-w-4xl bg-[#090f1d] border-2 border-amber-500/30 rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col relative my-auto"
       >
         {/* Decorative thin inner gold frames typical of ESG game style */}
         <div className="absolute inset-1.5 border border-amber-500/10 rounded-xl pointer-events-none -z-0"></div>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-700" />
 
         {/* Header Title Board */}
-        <div className="text-center pt-8 pb-6 px-6 bg-[#0c1428] border-b border-amber-500/20 flex flex-col items-center relative">
-          <div className="absolute top-4 left-4 text-[9px] text-amber-500/40 font-mono tracking-widest uppercase select-none font-bold">
+        <div className="text-center pt-5 pb-4 px-5 md:pt-6 md:pb-5 bg-[#0c1428] border-b border-amber-500/20 flex flex-col items-center relative">
+          <div className="absolute top-3 left-4 text-[9px] text-amber-500/40 font-mono tracking-widest uppercase select-none font-bold">
             CARBONBOARD v1.0
           </div>
           
-          <div className="bg-amber-500/10 p-3 rounded-full border border-amber-500/30 mb-3 shadow-[0_0_15px_rgba(245,158,11,0.15)]">
+          <div className="bg-amber-500/10 p-2.5 rounded-full border border-amber-500/30 mb-2 shadow-[0_0_15px_rgba(245,158,11,0.15)]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="28"
-              height="28"
+              width="24"
+              height="24"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -86,28 +86,28 @@ export default function CarbonStartScreen({
             </svg>
           </div>
           
-          <h1 className="text-2xl md:text-3xl font-black uppercase tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 font-sans filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-[0.25em] text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 font-sans filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
             CARBON TRADER
           </h1>
-          <span className="text-[10px] text-amber-400/80 font-mono tracking-widest uppercase font-black mt-2 block">
+          <span className="text-[10px] text-amber-400/80 font-mono tracking-widest uppercase font-black mt-1.5 block">
             THE NET-ZERO RACE • 双碳战略博弈
           </span>
-          <p className="text-[11px] text-slate-300 max-w-xl leading-relaxed mt-3.5 font-serif italic px-4">
+          <p className="text-[10.5px] text-slate-300 max-w-xl leading-relaxed mt-2.5 font-serif italic px-2">
             权衡财务利润与绿色转型。您将选定一方专属博弈席位，通过排放匹配、策略交易和减排行动，引导大局走入良性的零碳轨道。
           </p>
         </div>
 
         {/* Content Body Grid */}
-        <div className="p-6 md:p-8 flex flex-col gap-6 bg-[#090f1d] relative z-10">
+        <div className="p-4 sm:p-5 md:p-6 flex flex-col gap-4 md:gap-5 bg-[#090f1d] relative z-10">
           
           {/* Section 1: Compact Board Seats Grid */}
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <label className="text-[11px] font-black uppercase tracking-wider text-amber-400/90 block flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
               第一步：选定您的董事会博弈席位 (Choose Table Seat)
             </label>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
               {(Object.keys(ROLE_DETAILS) as RoleID[]).map((rId) => {
                 const details = ROLE_DETAILS[rId];
                 const isSelected = selectedRoleId === rId;
@@ -116,7 +116,7 @@ export default function CarbonStartScreen({
                   <div
                     key={rId}
                     onClick={() => onSelectRole(rId)}
-                    className={`rounded-xl border p-4 cursor-pointer relative overflow-hidden transition-all duration-200 flex flex-col justify-between h-[155px] ${
+                    className={`rounded-xl border p-3.5 cursor-pointer relative overflow-hidden transition-all duration-200 flex flex-col justify-between min-h-[140px] md:h-[148px] ${
                       isSelected
                         ? 'bg-[#15233c] border-amber-500 shadow-[0_0_15px_rgba(245,158,11,0.2)] scale-[1.01] ring-1 ring-amber-400/35'
                         : 'bg-[#0b1323] border-slate-800 hover:border-amber-500/30 hover:bg-[#0d182e]'
@@ -157,19 +157,19 @@ export default function CarbonStartScreen({
           </div>
 
           {/* Grid layout for Mode & Rules & Launcher */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 mt-2">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 mt-1">
             
             {/* Left side: Mode Config & Rule Checklist */}
-            <div className="md:col-span-8 space-y-4">
+            <div className="md:col-span-8 space-y-3 md:space-y-4">
               <div className="space-y-2">
                 <label className="text-[11px] font-black uppercase tracking-wider text-amber-400/90 block">
                   第二步：配置大盘博弈时长 (Duration)
                 </label>
                 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   <button
                     onClick={() => onSelectMode('quick')}
-                    className={`py-3 px-4 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-2.5 px-3 md:py-3 md:px-4 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
                       gameMode === 'quick'
                         ? 'bg-amber-500/10 border-amber-500 text-amber-400 font-bold shadow-[0_0_12px_rgba(245,158,11,0.15)]'
                         : 'bg-[#0b1323] border-slate-800 text-slate-400 hover:bg-[#0d182e] hover:text-slate-300'
@@ -182,7 +182,7 @@ export default function CarbonStartScreen({
 
                   <button
                     onClick={() => onSelectMode('standard')}
-                    className={`py-3 px-4 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-2.5 px-3 md:py-3 md:px-4 rounded-xl border text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
                       gameMode === 'standard'
                         ? 'bg-amber-500/10 border-amber-500 text-amber-400 font-bold shadow-[0_0_12px_rgba(245,158,11,0.15)]'
                         : 'bg-[#0b1323] border-slate-800 text-slate-400 hover:bg-[#0d182e] hover:text-slate-300'
@@ -196,7 +196,7 @@ export default function CarbonStartScreen({
               </div>
 
               {/* Quick Rule Panel */}
-              <div className="bg-[#0b1323] border border-slate-800 p-4 rounded-xl space-y-2.5">
+              <div className="bg-[#0b1323] border border-slate-800 p-3.5 md:p-4 rounded-xl space-y-2">
                 <div className="flex items-center gap-2 border-b border-slate-800/60 pb-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
                   <h4 className="text-[10px] font-black text-slate-200 uppercase tracking-wider">
@@ -204,7 +204,7 @@ export default function CarbonStartScreen({
                   </h4>
                 </div>
 
-                <ul className="text-[9.5px] text-slate-400 space-y-2 list-none font-sans leading-relaxed">
+                <ul className="text-[9.5px] text-slate-400 space-y-1.5 list-none font-sans leading-relaxed">
                   <li className="flex items-start gap-1.5">
                     <span className="text-amber-500 font-bold">•</span>
                     <span><strong className="text-amber-400">资金口径统一：</strong>1 资金单元 = HK$1万。如制造商初始 800 代表 HK$800万。</span>
@@ -226,7 +226,7 @@ export default function CarbonStartScreen({
             </div>
 
             {/* Right side: Selected Role Victory Panel & Launcher */}
-            <div className="md:col-span-4 flex flex-col justify-between bg-[#0b1323] border border-slate-800 p-4 rounded-xl relative overflow-hidden">
+            <div className="md:col-span-4 flex flex-col justify-between bg-[#0b1323] border border-slate-800 p-3.5 md:p-4 rounded-xl relative overflow-hidden">
               <div className="space-y-3 flex-1 flex flex-col justify-between">
                 <div>
                   <h4 className="text-[10px] font-black text-slate-300 uppercase tracking-wider border-b border-slate-800 pb-1.5 mb-2 flex items-center gap-1.5">
@@ -243,7 +243,7 @@ export default function CarbonStartScreen({
                   </ul>
                 </div>
 
-                <div className="border-t border-slate-800 pt-2 mt-4">
+                <div className="border-t border-slate-800 pt-2 mt-3">
                   <h4 className="text-[10px] font-black text-rose-500/90 uppercase tracking-wider mb-1.5">
                     🚨 已选席位败北红线
                   </h4>
@@ -261,7 +261,7 @@ export default function CarbonStartScreen({
               {/* Large Gold Launcher Trigger */}
               <button
                 onClick={onLaunchGame}
-                className="w-full mt-4 flex items-center justify-center gap-1.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-black uppercase tracking-wider text-[11px] py-3.5 rounded-xl transition-all duration-150 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0.5 border-b-4 border-amber-700 shadow-[0_4px_12px_rgba(245,158,11,0.2)] cursor-pointer"
+                className="w-full mt-3 md:mt-4 flex items-center justify-center gap-1.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 text-slate-950 font-black uppercase tracking-wider text-[11px] py-3 md:py-3.5 rounded-xl transition-all duration-150 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0.5 border-b-4 border-amber-700 shadow-[0_4px_12px_rgba(245,158,11,0.2)] cursor-pointer"
                 id="btn-launch-game"
               >
                 <Play className="w-3.5 h-3.5 fill-current shrink-0" />

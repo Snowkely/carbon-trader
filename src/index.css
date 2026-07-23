@@ -18,16 +18,10 @@
 
 html, body, #root {
   min-height: 100%;
+  min-height: 100dvh;
   height: auto;
   overflow-x: hidden;
   overflow-y: auto;
-}
-
-@media (min-width: 1024px) {
-  html, body, #root {
-    height: 100vh;
-    overflow: hidden;
-  }
 }
 
 @layer base {
@@ -44,7 +38,7 @@ html, body, #root {
 @layer components {
   .table-container {
     perspective: 2000px;
-    @apply w-full min-h-[100dvh] lg:h-screen flex flex-col items-center p-0 overflow-y-auto lg:overflow-hidden bg-[#0a0706];
+    @apply w-full min-h-[100dvh] flex flex-col items-center p-0 overflow-y-auto bg-[#0a0706];
     background-image: 
       radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%),
       url('https://www.transparenttextures.com/patterns/black-wood.png');

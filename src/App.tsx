@@ -664,7 +664,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#110b09] flex flex-col overflow-x-hidden overflow-y-auto lg:overflow-hidden" id="carbon-trader-app">
+    <div className="min-h-screen bg-[#110b09] flex flex-col overflow-x-hidden overflow-y-auto" id="carbon-trader-app">
       {/* 1. Header HUD */}
       <CarbonHUD gameState={gameState} onReset={() => setGameState(null)} />
 
